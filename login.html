@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>log in · fanlynk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700;1,800;1,900&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="fanz-live.html"><span class="logo-mark" aria-hidden="true"></span>fanlynk</a>
+    <div class="nav-links">
+      <a href="how.html">how it works</a>
+      <a href="creators.html">creators</a>      <a href="creators.html" class="nav-cta">START CALL</a>
+    </div>
+  </div>
+</nav>
+
+<section class="auth-section">
+  <div class="auth-card">
+    <span class="section-eyebrow">/// LOG IN ///</span>
+    <h1 class="auth-title">
+      welcome<br>
+      <span class="lime">BACK</span>
+    </h1>
+    <p class="auth-lede">
+      Pick up where you left off. Your call history, your saved creators, your minute pack.
+    </p>
+
+    <form class="auth-form" id="loginForm" novalidate>
+      <label class="form-field">
+        <span class="form-label">Email <span class="req">*</span></span>
+        <input type="email" name="email" required autocomplete="email" placeholder="you@email.com" />
+      </label>
+      <label class="form-field">
+        <span class="form-label">
+          Password <span class="req">*</span>
+          <a href="#" class="form-label-link">forgot?</a>
+        </span>
+        <input type="password" name="password" required autocomplete="current-password" minlength="6" />
+      </label>
+      <label class="checkbox auth-remember">
+        <input type="checkbox" name="remember" checked />
+        <span>keep me logged in on this device</span>
+      </label>
+      <button type="submit" class="btn btn-primary auth-submit">LOG IN →</button>
+      <div class="apply-error" id="loginError" hidden>check your email + password and try again.</div>
+    </form>
+
+    <div class="auth-divider"><span>or</span></div>
+
+    <div class="auth-sso">
+      <button type="button" class="sso-btn sso-apple" data-provider="apple">
+        <span class="sso-icon"></span>
+        Continue with Apple
+      </button>
+      <button type="button" class="sso-btn sso-google" data-provider="google">
+        <span class="sso-icon">G</span>
+        Continue with Google
+      </button>
+    </div>
+
+    <div class="auth-footer">
+      no account yet? <a href="apply.html" class="link">apply as a creator →</a><br>
+      just want to talk? <a href="creators.html" class="link">try a free 60s call →</a>
+    </div>
+  </div>
+
+  <div class="auth-success" id="loginSuccess" hidden>
+    <div class="apply-success-num">✓</div>
+    <h2 class="apply-success-title">
+      you're <span class="serif">in</span>
+    </h2>
+    <p>(In a real flow you'd be heading to your dashboard now. For this demo, jump to a payment method or back to browse.)</p>
+    <div class="auth-success-cta">
+      <a href="payments.html" class="btn btn-primary">SET UP PAYMENT →</a>
+      <a href="creators.html" class="btn btn-ghost">browse creators</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><span class="logo-mark" aria-hidden="true"></span>fanlynk</div>
+        <p>The pay-per-minute creator-fan platform. A subsidiary of DigitalU LLC. El Segundo, California.</p>
+      </div>
+      <div class="footer-col">
+        <h5>FANS</h5>
+        <a href="creators.html">browse creators</a>
+        <a href="how.html">how it works</a>
+        <a href="creators.html">free trial</a>
+        <a href="help.html">help</a>
+      </div>
+      <div class="footer-col">
+        <h5>CREATORS</h5>
+        <a href="apply.html">apply</a>
+        <a href="for-creators.html#calc">earnings calc</a>
+        <a href="for-agencies.html">for agencies</a>
+        <a href="login.html">login</a>
+      </div>
+      <div class="footer-col">
+        <h5>COMPANY</h5>
+        <a href="about.html">about</a>
+        <a href="press.html">press</a>
+        <a href="trust-safety.html">trust &amp; safety</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 DigitalU LLC. All rights reserved.</span>
+      <span>made with ♡ in El Segundo + the gold coast</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const form = document.getElementById('loginForm');
+  const success = document.getElementById('loginSuccess');
+  const card = document.querySelector('.auth-card');
+  const errorBox = document.getElementById('loginError');
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    errorBox.hidden = true;
+    form.querySelectorAll('.form-field').forEach(el => el.classList.remove('error'));
+    if (!form.checkValidity()) {
+      Array.from(form.elements).forEach(el => {
+        if (!el.checkValidity || el.checkValidity()) return;
+        const wrap = el.closest('.form-field');
+        if (wrap) wrap.classList.add('error');
+      });
+      errorBox.hidden = false;
+      return;
+    }
+    card.hidden = true;
+    success.hidden = false;
+  });
+
+  document.querySelectorAll('.sso-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      card.hidden = true;
+      success.hidden = false;
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

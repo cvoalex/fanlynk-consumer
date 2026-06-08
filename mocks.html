@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>avatarz.live — theme mocks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Bodoni+Moda:ital,wght@0,400;0,700;0,800;1,400;1,700&family=Public+Sans:wght@300;400;500;700&family=Antonio:wght@400;700;800&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Schibsted+Grotesk:wght@400;500;700;800;900&family=Bebas+Neue&family=Big+Shoulders+Display:wght@400;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: system-ui, sans-serif; background: #111; color: #fff; }
+  .switcher {
+    position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 1000;
+    display: flex; gap: 4px;
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(20px);
+    padding: 6px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.15);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+  }
+  .switcher a {
+    padding: 6px 12px; border-radius: 999px;
+    color: rgba(255,255,255,0.6); text-decoration: none;
+    transition: all 0.15s;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .switcher a:hover { background: rgba(255,255,255,0.1); color: #fff; }
+  .mock {
+    min-height: 100vh; padding: 80px 5vw 60px;
+    position: relative; overflow: hidden;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .mock-tag {
+    position: absolute; top: 20px; right: 24px;
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    letter-spacing: 0.06em; opacity: 0.5;
+  }
+  .mock-grid {
+    display: grid; grid-template-columns: 1.4fr 1fr;
+    gap: 60px; max-width: 1400px; margin: 0 auto; width: 100%;
+    align-items: center;
+  }
+  @media (max-width: 900px) {
+    .mock-grid { grid-template-columns: 1fr; gap: 40px; }
+  }
+
+  /* =========================================================
+     1 · BRUTALIST TERMINAL
+     ========================================================= */
+  .theme-brutal {
+    background: #000; color: #fff;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .theme-brutal .mock-tag { color: #00ff66; opacity: 1; }
+  .theme-brutal .brand { font-size: 14px; letter-spacing: 0.08em; margin-bottom: 8px; }
+  .theme-brutal .brand::before { content: '> '; color: #00ff66; }
+  .theme-brutal .eyebrow {
+    display: inline-block; padding: 4px 10px;
+    border: 1px solid #00ff66; color: #00ff66;
+    font-size: 11px; letter-spacing: 0.12em;
+    margin-bottom: 32px;
+  }
+  .theme-brutal .eyebrow::before { content: '['; margin-right: 4px; }
+  .theme-brutal .eyebrow::after { content: ']'; margin-left: 4px; }
+  .theme-brutal h1 {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    font-size: clamp(36px, 5.4vw, 76px);
+    line-height: 1.05;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    margin-bottom: 28px;
+  }
+  .theme-brutal h1 .strike {
+    text-decoration: line-through;
+    text-decoration-color: #00ff66;
+    text-decoration-thickness: 2px;
+    color: rgba(255,255,255,0.35);
+  }
+  .theme-brutal h1 .accent { color: #00ff66; }
+  .theme-brutal .lede {
+    font-size: 14px; line-height: 1.65;
+    color: rgba(255,255,255,0.7);
+    max-width: 480px; margin-bottom: 32px;
+  }
+  .theme-brutal .lede::before { content: '$ '; color: #00ff66; }
+  .theme-brutal .cta {
+    display: inline-block;
+    padding: 12px 24px;
+    border: 1px solid #00ff66;
+    background: #000; color: #00ff66;
+    font: inherit; font-size: 13px;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.1s;
+  }
+  .theme-brutal .cta:hover { background: #00ff66; color: #000; }
+  .theme-brutal .cta::before { content: '[ '; }
+  .theme-brutal .cta::after { content: ' ]'; }
+  .theme-brutal .cta + .cta { margin-left: 8px; border-color: rgba(255,255,255,0.4); color: rgba(255,255,255,0.7); }
+  .theme-brutal .blink::after {
+    content: '█'; color: #00ff66;
+    animation: blink 1s steps(2) infinite;
+    margin-left: 6px;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+  .theme-brutal .card {
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 24px;
+    font-size: 13px; line-height: 1.7;
+    background: rgba(0,255,102,0.02);
+  }
+  .theme-brutal .card .row { display: flex; justify-content: space-between; }
+  .theme-brutal .card .label { color: rgba(255,255,255,0.4); }
+  .theme-brutal .card .live { color: #00ff66; }
+  .theme-brutal .frame-top { color: rgba(255,255,255,0.3); font-size: 12px; margin-bottom: 4px; }
+
+  /* =========================================================
+     2 · EDITORIAL LUXURY PRINT
+     ========================================================= */
+  .theme-editorial {
+    background: #f3eee5; color: #1a1814;
+    font-family: 'Public Sans', sans-serif;
+  }
+  .theme-editorial .mock-tag { color: #7a2c2c; opacity: 0.7; font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 13px; }
+  .theme-editorial .brand {
+    font-family: 'Bodoni Moda', serif; font-weight: 400; font-size: 16px;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    padding-bottom: 12px; margin-bottom: 36px;
+    border-bottom: 1px solid #1a1814;
+    display: inline-block;
+  }
+  .theme-editorial .brand .ital { font-style: italic; font-weight: 400; }
+  .theme-editorial .folio {
+    font-family: 'Bodoni Moda', serif; font-style: italic;
+    font-size: 13px; color: #7a2c2c;
+    margin-bottom: 16px;
+  }
+  .theme-editorial h1 {
+    font-family: 'Bodoni Moda', serif;
+    font-weight: 700;
+    font-size: clamp(48px, 7vw, 108px);
+    line-height: 0.98;
+    letter-spacing: -0.015em;
+    margin-bottom: 32px;
+    color: #1a1814;
+  }
+  .theme-editorial h1 .ital { font-style: italic; font-weight: 400; }
+  .theme-editorial h1 .accent { color: #7a2c2c; }
+  .theme-editorial h1::first-letter {
+    font-size: 1.4em; line-height: 0.8;
+    color: #7a2c2c;
+  }
+  .theme-editorial .lede {
+    font-family: 'Bodoni Moda', serif;
+    font-size: 19px; line-height: 1.5;
+    max-width: 480px; margin-bottom: 32px;
+    color: #2c2620;
+  }
+  .theme-editorial .lede em { font-style: italic; color: #7a2c2c; }
+  .theme-editorial .cta {
+    display: inline-flex; align-items: center; gap: 12px;
+    font-family: 'Bodoni Moda', serif;
+    font-size: 16px; font-style: italic;
+    color: #1a1814; text-decoration: none;
+    border-bottom: 1px solid #1a1814;
+    padding-bottom: 4px;
+    transition: color 0.2s;
+  }
+  .theme-editorial .cta:hover { color: #7a2c2c; border-bottom-color: #7a2c2c; }
+  .theme-editorial .cta-num {
+    font-family: 'Bodoni Moda', serif; font-style: italic;
+    color: #7a2c2c; font-size: 22px; margin-right: 4px;
+  }
+  .theme-editorial .card {
+    border-top: 1px solid #1a1814;
+    border-bottom: 1px solid #1a1814;
+    padding: 28px 0;
+  }
+  .theme-editorial .card-num {
+    font-family: 'Bodoni Moda', serif;
+    font-size: 56px; line-height: 1;
+    color: #7a2c2c; font-style: italic;
+    font-weight: 400;
+    float: left; margin-right: 16px;
+  }
+  .theme-editorial .card-name {
+    font-family: 'Bodoni Moda', serif;
+    font-size: 28px; font-weight: 700;
+    line-height: 1.1;
+  }
+  .theme-editorial .card-meta {
+    font-size: 12px; letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #7a2c2c; margin: 6px 0 12px;
+  }
+  .theme-editorial .card-body {
+    font-family: 'Bodoni Moda', serif; font-size: 15px;
+    line-height: 1.55; color: #2c2620;
+  }
+  .theme-editorial .card-body em { font-style: italic; }
+  .theme-editorial .rule { display: block; height: 1px; background: #1a1814; margin: 24px 0; opacity: 0.3; }
+
+  /* =========================================================
+     3 · RISOGRAPH ZINE
+     ========================================================= */
+  .theme-riso {
+    background: #f4ebd9; color: #1a1814;
+    font-family: 'Courier Prime', monospace;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Ccircle cx='6' cy='6' r='1' fill='%231a1814' opacity='0.06'/%3E%3C/svg%3E");
+  }
+  .theme-riso .mock-tag { color: #ff5896; font-weight: 700; font-size: 10px; }
+  .theme-riso .crosshair { position: absolute; width: 24px; height: 24px; }
+  .theme-riso .crosshair::before, .theme-riso .crosshair::after {
+    content: ''; position: absolute; background: #1a1814;
+  }
+  .theme-riso .crosshair::before { left: 50%; top: 0; bottom: 0; width: 1px; }
+  .theme-riso .crosshair::after { top: 50%; left: 0; right: 0; height: 1px; }
+  .theme-riso .crosshair.tl { top: 16px; left: 16px; }
+  .theme-riso .crosshair.br { bottom: 16px; right: 16px; }
+  .theme-riso .brand {
+    font-family: 'Antonio', sans-serif; font-weight: 800;
+    font-size: 26px; letter-spacing: -0.02em;
+    margin-bottom: 4px;
+    text-shadow: 2px 2px 0 #ff5896, -2px -2px 0 #3a4ec9;
+  }
+  .theme-riso .brand .live {
+    font-size: 13px; background: #ff5896; color: #f4ebd9;
+    padding: 2px 8px; margin-left: 6px; vertical-align: middle;
+  }
+  .theme-riso .eyebrow {
+    font-size: 13px; letter-spacing: 0.16em; font-weight: 700;
+    text-transform: uppercase;
+    color: #3a4ec9; margin-bottom: 32px;
+    display: inline-block;
+  }
+  .theme-riso .eyebrow::before { content: '◉ '; color: #ff5896; }
+  .theme-riso h1 {
+    font-family: 'Antonio', sans-serif;
+    font-weight: 800;
+    font-size: clamp(56px, 8.5vw, 124px);
+    line-height: 0.92; letter-spacing: -0.025em;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+  }
+  .theme-riso h1 .pink { color: #ff5896; text-shadow: 3px 3px 0 #1a1814; }
+  .theme-riso h1 .blue { color: #3a4ec9; text-shadow: 3px 3px 0 #1a1814; }
+  .theme-riso h1 .strike {
+    text-decoration: line-through;
+    text-decoration-color: #ff5896; text-decoration-thickness: 4px;
+    color: rgba(26,24,20,0.4);
+  }
+  .theme-riso .lede {
+    font-family: 'Courier Prime', monospace;
+    font-size: 15px; line-height: 1.7;
+    max-width: 460px; margin-bottom: 32px;
+  }
+  .theme-riso .lede strong { background: #ffd23f; padding: 0 4px; }
+  .theme-riso .cta {
+    display: inline-block;
+    background: #ff5896; color: #f4ebd9;
+    font-family: 'Antonio', sans-serif; font-weight: 800;
+    font-size: 18px; letter-spacing: 0.04em;
+    padding: 14px 22px;
+    text-decoration: none;
+    text-transform: uppercase;
+    border: 2px solid #1a1814;
+    box-shadow: 5px 5px 0 #3a4ec9;
+    transition: all 0.1s;
+  }
+  .theme-riso .cta:hover { transform: translate(-2px,-2px); box-shadow: 7px 7px 0 #3a4ec9; }
+  .theme-riso .card {
+    background: #ff5896; color: #f4ebd9;
+    border: 2px solid #1a1814;
+    padding: 24px;
+    box-shadow: 6px 6px 0 #3a4ec9;
+    position: relative;
+  }
+  .theme-riso .card::before {
+    content: ''; position: absolute;
+    top: -10px; left: -10px; width: 20px; height: 20px;
+    background: #3a4ec9; border: 2px solid #1a1814;
+    border-radius: 50%;
+  }
+  .theme-riso .card-name {
+    font-family: 'Antonio', sans-serif; font-weight: 800;
+    font-size: 48px; line-height: 1; letter-spacing: -0.02em;
+    text-transform: uppercase;
+  }
+  .theme-riso .card-meta {
+    font-family: 'Courier Prime', monospace;
+    font-size: 13px; margin: 8px 0 16px;
+  }
+  .theme-riso .card-price {
+    background: #f4ebd9; color: #1a1814;
+    font-family: 'Antonio', sans-serif; font-weight: 800;
+    font-size: 16px; letter-spacing: 0.06em;
+    padding: 6px 12px; display: inline-block;
+    border: 2px solid #1a1814;
+  }
+
+  /* =========================================================
+     4 · BAUHAUS / ARCHITECTURAL
+     ========================================================= */
+  .theme-bauhaus {
+    background: #eae6dc; color: #101010;
+    font-family: 'Schibsted Grotesk', sans-serif;
+  }
+  .theme-bauhaus .mock-tag { color: #d44627; font-weight: 700; }
+  .theme-bauhaus .brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px; letter-spacing: 0.08em;
+    margin-bottom: 16px;
+    border-bottom: 4px solid #101010;
+    padding-bottom: 8px;
+    display: inline-block;
+  }
+  .theme-bauhaus .eyebrow {
+    font-family: 'Schibsted Grotesk', sans-serif;
+    font-weight: 700; font-size: 13px;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .theme-bauhaus .eyebrow::before {
+    content: ''; display: inline-block;
+    width: 12px; height: 12px; background: #d44627;
+    margin-right: 10px; vertical-align: -1px;
+    border-radius: 50%;
+  }
+  .theme-bauhaus h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 11vw, 168px);
+    line-height: 0.85; letter-spacing: 0.005em;
+    margin-bottom: 32px;
+    color: #101010;
+  }
+  .theme-bauhaus h1 .red { color: #d44627; }
+  .theme-bauhaus h1 .blue { color: #1f3aa3; }
+  .theme-bauhaus h1 .yellow { background: #f0c93b; padding: 0 0.1em; }
+  .theme-bauhaus .lede {
+    font-family: 'Schibsted Grotesk', sans-serif;
+    font-size: 17px; line-height: 1.5; max-width: 460px;
+    margin-bottom: 32px; font-weight: 500;
+  }
+  .theme-bauhaus .cta {
+    display: inline-block;
+    background: #d44627; color: #eae6dc;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px; letter-spacing: 0.06em;
+    padding: 16px 28px;
+    text-decoration: none;
+    border: 0;
+    transition: all 0.15s;
+  }
+  .theme-bauhaus .cta:hover { background: #1f3aa3; }
+  .theme-bauhaus .shapes {
+    position: relative; aspect-ratio: 1; max-width: 460px;
+    margin: 0 auto;
+  }
+  .theme-bauhaus .shape { position: absolute; }
+  .theme-bauhaus .shape.circle {
+    width: 60%; height: 60%; border-radius: 50%;
+    background: #d44627; top: 0; right: 0;
+  }
+  .theme-bauhaus .shape.square {
+    width: 50%; height: 50%; background: #1f3aa3;
+    bottom: 0; left: 0;
+  }
+  .theme-bauhaus .shape.triangle {
+    width: 0; height: 0;
+    border-left: 80px solid transparent;
+    border-right: 80px solid transparent;
+    border-bottom: 140px solid #f0c93b;
+    bottom: 30%; left: 50%;
+    transform: translateX(-50%);
+  }
+  .theme-bauhaus .shape-label {
+    position: absolute; top: 0; left: 0;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 14px; letter-spacing: 0.08em;
+    background: #101010; color: #eae6dc;
+    padding: 4px 10px;
+  }
+  .theme-bauhaus .card-info {
+    margin-top: 24px;
+    border-top: 4px solid #101010;
+    padding-top: 16px;
+    display: flex; justify-content: space-between;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 14px; letter-spacing: 0.08em;
+  }
+  .theme-bauhaus .card-info .red { color: #d44627; }
+
+  /* =========================================================
+     5 · CYBERPUNK CRT
+     ========================================================= */
+  .theme-cyber {
+    background: #050507; color: #f0f0f0;
+    font-family: 'IBM Plex Mono', monospace;
+    overflow: hidden;
+  }
+  .theme-cyber::before {
+    content: ''; position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      rgba(255,255,255,0) 0px,
+      rgba(255,255,255,0) 2px,
+      rgba(255,42,142,0.06) 2px,
+      rgba(255,42,142,0.06) 3px
+    );
+    pointer-events: none; z-index: 1;
+  }
+  .theme-cyber::after {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,0.7) 100%);
+    pointer-events: none; z-index: 2;
+  }
+  .theme-cyber .mock-grid { position: relative; z-index: 3; }
+  .theme-cyber .mock-tag { color: #ffd23f; opacity: 0.9; z-index: 4; }
+  .theme-cyber .brand {
+    font-family: 'Tilt Warp', sans-serif;
+    font-size: 22px; color: #ff2a8e;
+    text-shadow: 0 0 12px rgba(255,42,142,0.7), 2px 0 0 #3affff;
+    margin-bottom: 12px;
+    letter-spacing: 0.04em;
+  }
+  .theme-cyber .brand::before { content: '//// '; color: #3affff; opacity: 0.6; }
+  .theme-cyber .brand::after { content: ' ////'; color: #3affff; opacity: 0.6; }
+  .theme-cyber .eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px; letter-spacing: 0.16em;
+    color: #ffd23f; margin-bottom: 32px;
+    text-shadow: 0 0 8px rgba(255,210,63,0.6);
+    text-transform: uppercase;
+  }
+  .theme-cyber .eyebrow::before {
+    content: '●'; color: #3affff;
+    margin-right: 8px;
+    text-shadow: 0 0 8px rgba(58,255,255,0.8);
+    animation: pulse 1.4s infinite;
+  }
+  @keyframes pulse { 50% { opacity: 0.4; } }
+  .theme-cyber h1 {
+    font-family: 'Big Shoulders Display', sans-serif;
+    font-weight: 900;
+    font-size: clamp(56px, 9vw, 144px);
+    line-height: 0.9; letter-spacing: -0.015em;
+    text-transform: uppercase;
+    color: #f0f0f0;
+    text-shadow: 2px 0 0 #ff2a8e, -2px 0 0 #3affff;
+    margin-bottom: 32px;
+  }
+  .theme-cyber h1 .magenta { color: #ff2a8e; text-shadow: 0 0 20px rgba(255,42,142,0.7), 2px 0 0 #3affff; }
+  .theme-cyber h1 .cyan { color: #3affff; text-shadow: 0 0 20px rgba(58,255,255,0.7), 2px 0 0 #ff2a8e; }
+  .theme-cyber h1 .yellow { color: #ffd23f; text-shadow: 0 0 20px rgba(255,210,63,0.7); }
+  .theme-cyber h1 .strike {
+    text-decoration: line-through;
+    text-decoration-color: #ff2a8e;
+    color: rgba(240,240,240,0.3);
+    text-shadow: none;
+  }
+  .theme-cyber .lede {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 14px; line-height: 1.7;
+    color: rgba(240,240,240,0.75);
+    max-width: 480px; margin-bottom: 32px;
+    border-left: 2px solid #3affff;
+    padding-left: 16px;
+  }
+  .theme-cyber .lede strong { color: #ffd23f; font-weight: 500; }
+  .theme-cyber .cta {
+    display: inline-block;
+    background: transparent; color: #3affff;
+    border: 2px solid #3affff;
+    padding: 14px 28px;
+    font-family: 'Big Shoulders Display', sans-serif;
+    font-weight: 700; font-size: 16px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    text-decoration: none;
+    box-shadow: 0 0 20px rgba(58,255,255,0.4), inset 0 0 20px rgba(58,255,255,0.08);
+    transition: all 0.15s;
+  }
+  .theme-cyber .cta:hover {
+    background: #3affff; color: #050507;
+    box-shadow: 0 0 40px rgba(58,255,255,0.7);
+  }
+  .theme-cyber .card {
+    background: rgba(255,42,142,0.04);
+    border: 1px solid #ff2a8e;
+    padding: 24px;
+    box-shadow: 0 0 30px rgba(255,42,142,0.25), inset 0 0 30px rgba(255,42,142,0.04);
+  }
+  .theme-cyber .card-head {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px; letter-spacing: 0.16em;
+    color: #ffd23f; margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+  .theme-cyber .card-name {
+    font-family: 'Big Shoulders Display', sans-serif;
+    font-weight: 900;
+    font-size: 64px; line-height: 1; letter-spacing: -0.02em;
+    color: #ff2a8e; text-shadow: 0 0 18px rgba(255,42,142,0.6);
+    text-transform: uppercase;
+  }
+  .theme-cyber .card-data {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px; line-height: 1.8;
+    margin-top: 14px;
+    color: rgba(240,240,240,0.75);
+  }
+  .theme-cyber .card-data .label { color: #3affff; }
+
+  /* =========================================================
+     6 · NEWSPAPER TABLOID
+     ========================================================= */
+  .theme-news {
+    background: #f0e9d2; color: #181818;
+    font-family: 'Source Sans 3', sans-serif;
+  }
+  .theme-news .mock-tag { color: #c8201f; font-family: 'Playfair Display', serif; font-style: italic; opacity: 1; }
+  .theme-news .masthead {
+    border-top: 4px solid #181818;
+    border-bottom: 1px solid #181818;
+    padding: 16px 0; margin-bottom: 36px;
+    display: flex; justify-content: space-between; align-items: baseline;
+  }
+  .theme-news .masthead-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 36px; letter-spacing: 0.01em;
+    line-height: 1;
+  }
+  .theme-news .masthead-meta {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 11px; letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #181818;
+  }
+  .theme-news .stamp {
+    display: inline-block;
+    background: #c8201f; color: #f0e9d2;
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 700; font-size: 12px;
+    letter-spacing: 0.18em;
+    padding: 5px 12px;
+    margin-bottom: 20px;
+    transform: rotate(-1deg);
+  }
+  .theme-news h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: clamp(44px, 6.6vw, 96px);
+    line-height: 1.0; letter-spacing: -0.01em;
+    margin-bottom: 18px;
+    color: #181818;
+  }
+  .theme-news h1 .ital { font-style: italic; font-weight: 400; }
+  .theme-news h1 .red { color: #c8201f; }
+  .theme-news .deck {
+    font-family: 'Playfair Display', serif;
+    font-style: italic; font-weight: 400;
+    font-size: 22px; line-height: 1.4;
+    max-width: 580px; margin-bottom: 28px;
+    color: #2a2a2a;
+  }
+  .theme-news .byline {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 12px; letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #181818;
+    color: #444;
+  }
+  .theme-news .byline strong { color: #181818; }
+  .theme-news .lede {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 16px; line-height: 1.6;
+    max-width: 540px;
+    column-count: 1;
+    margin-bottom: 28px;
+    color: #181818;
+  }
+  .theme-news .lede::first-letter {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 56px; line-height: 0.9;
+    float: left; padding: 6px 8px 0 0;
+    color: #c8201f;
+  }
+  .theme-news .cta {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: #181818; color: #f0e9d2;
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 700; font-size: 13px;
+    letter-spacing: 0.16em; text-transform: uppercase;
+    padding: 14px 22px;
+    text-decoration: none;
+    transition: background 0.15s;
+  }
+  .theme-news .cta:hover { background: #c8201f; }
+  .theme-news .card {
+    background: #f0e9d2;
+    border: 1px solid #181818;
+    padding: 0;
+  }
+  .theme-news .card-photo {
+    aspect-ratio: 4/3;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect width='4' height='4' fill='%23181818'/%3E%3Crect width='2' height='2' fill='%23f0e9d2'/%3E%3Crect x='2' y='2' width='2' height='2' fill='%23f0e9d2'/%3E%3C/svg%3E"),
+      linear-gradient(135deg, #2a2a2a, #181818);
+    background-size: 4px 4px, 100% 100%;
+    background-blend-mode: multiply;
+    position: relative;
+  }
+  .theme-news .card-photo::after {
+    content: 'M';
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 900; font-size: 220px; line-height: 1;
+    color: #f0e9d2; opacity: 0.85;
+  }
+  .theme-news .card-body { padding: 20px; }
+  .theme-news .card-source {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 10px; letter-spacing: 0.16em;
+    text-transform: uppercase; color: #c8201f;
+    font-weight: 700; margin-bottom: 8px;
+  }
+  .theme-news .card-headline {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700; font-size: 22px; line-height: 1.2;
+    margin-bottom: 8px;
+  }
+  .theme-news .card-meta {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 12px; color: #555;
+    font-style: italic;
+  }
+</style>
+</head>
+<body>
+
+<nav class="switcher">
+  <a href="#brutal">1 · brutal</a>
+  <a href="#editorial">2 · editorial</a>
+  <a href="#riso">3 · riso</a>
+  <a href="#bauhaus">4 · bauhaus</a>
+  <a href="#cyber">5 · cyber</a>
+  <a href="#news">6 · news</a>
+</nav>
+
+<!-- ============================================================
+     1 · BRUTALIST TERMINAL
+     ============================================================ -->
+<section id="brutal" class="mock theme-brutal">
+  <span class="mock-tag">// 01 · BRUTALIST</span>
+  <div class="mock-grid">
+    <div>
+      <div class="brand">avatarz.live<span class="blink"></span></div>
+      <div class="eyebrow">LIVE_NOW</div>
+      <h1>
+        TALK TO YOUR<br>
+        <span class="accent">FAVORITE CREATOR</span><br>
+        <span class="strike">// IN DMs //</span><br>
+        &gt;&gt; FACE TO FACE
+      </h1>
+      <p class="lede">Pay-per-minute video calls with the people you actually follow. Their AI clone — trained on them, sounds like them, looks like them. Available 24/7.</p>
+      <a href="#" class="cta">GET 60 FREE SECONDS</a>
+      <a href="#" class="cta">HOW IT WORKS</a>
+    </div>
+    <div class="card">
+      <div class="frame-top">┌─────────── live_creator_001 ───────────┐</div>
+      <div class="row"><span class="label">name:</span> <span>MAEVE</span></div>
+      <div class="row"><span class="label">handle:</span> <span>@maeve.surf</span></div>
+      <div class="row"><span class="label">followers:</span> <span>1.2M</span></div>
+      <div class="row"><span class="label">rate:</span> <span class="live">$2.00 / min</span></div>
+      <div class="row"><span class="label">latency:</span> <span>180ms</span></div>
+      <div class="row"><span class="label">status:</span> <span class="live">● ONLINE</span></div>
+      <div class="frame-top">└──────────────────────────────────────────┘</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     2 · EDITORIAL LUXURY PRINT
+     ============================================================ -->
+<section id="editorial" class="mock theme-editorial">
+  <span class="mock-tag">№ 02 · editorial</span>
+  <div class="mock-grid">
+    <div>
+      <div class="brand">avatarz<span class="ital">.live</span></div>
+      <div class="folio">Vol. <em>I</em> — № 1 · May, MMXXVI</div>
+      <h1>
+        Talk to your<br>
+        <span class="accent">favorite creator</span> —<br>
+        <span class="ital">in DMs?</span> No.<br>
+        Face to face.
+      </h1>
+      <p class="lede">A pay-per-minute conversation with their <em>AI clone</em> — trained on them, voiced by them, available twenty-four hours a day, even when they are asleep.</p>
+      <a href="#" class="cta"><span class="cta-num">01</span> Begin a sixty-second trial →</a>
+    </div>
+    <div class="card">
+      <div class="card-num">M</div>
+      <div class="card-name">Maeve</div>
+      <div class="card-meta">Surf · Gold Coast · 1.2M followers</div>
+      <p class="card-body">Talks <em>waves, board shaping</em>, the gold-coast scene, what it's like to wipe out at Pipe, training while pregnant. Will roast your stance if you ask. <em>Won't fake stoke.</em></p>
+      <span class="rule"></span>
+      <div class="card-meta" style="color: #1a1814;">$2 / min · 180ms latency · ★ 4.92</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     3 · RISOGRAPH ZINE
+     ============================================================ -->
+<section id="riso" class="mock theme-riso">
+  <span class="crosshair tl"></span>
+  <span class="crosshair br"></span>
+  <span class="mock-tag">⊕ 03 · RISO ⊕</span>
+  <div class="mock-grid">
+    <div>
+      <div class="brand">avatarz<span class="live">.LIVE</span></div>
+      <div class="eyebrow">LIVE NOW · 80 ONLINE</div>
+      <h1>
+        TALK 2 UR<br>
+        <span class="pink">FAV CREATOR</span><br>
+        <span class="strike">in DMs</span><br>
+        <span class="blue">FACE 2 FACE</span>
+      </h1>
+      <p class="lede">Pay-per-min video calls w/ the AI clones of the people u actually follow. <strong>24/7.</strong> Even when they're asleep.</p>
+      <a href="#" class="cta">GET 60 FREE SECS →</a>
+    </div>
+    <div class="card">
+      <div class="card-name">MAEVE</div>
+      <div class="card-meta">@maeve.surf · gold coast · 1.2M</div>
+      <span class="card-price">$2 / MIN · LIVE</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     4 · BAUHAUS / ARCHITECTURAL
+     ============================================================ -->
+<section id="bauhaus" class="mock theme-bauhaus">
+  <span class="mock-tag">04 · BAUHAUS</span>
+  <div class="mock-grid">
+    <div>
+      <div class="brand">AVATARZ.LIVE</div>
+      <div class="eyebrow">FORM · FUNCTION · FACE TO FACE</div>
+      <h1>
+        TALK<br>
+        TO YOUR<br>
+        <span class="red">FAVORITE</span><br>
+        <span class="blue">CREATOR.</span>
+      </h1>
+      <p class="lede">Pay-per-minute video calls with the AI clones of the people you follow. Available twenty-four hours a day. Modular. Scheduled. Done.</p>
+      <a href="#" class="cta">GET 60 FREE SECONDS →</a>
+    </div>
+    <div>
+      <div class="shapes">
+        <span class="shape-label">CREATOR · MAEVE</span>
+        <div class="shape circle"></div>
+        <div class="shape square"></div>
+        <div class="shape triangle"></div>
+      </div>
+      <div class="card-info">
+        <span>@MAEVE.SURF</span>
+        <span class="red">$2 · LIVE</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     5 · CYBERPUNK CRT
+     ============================================================ -->
+<section id="cyber" class="mock theme-cyber">
+  <span class="mock-tag">05 · CYBER</span>
+  <div class="mock-grid">
+    <div>
+      <div class="brand">AVATARZ.LIVE</div>
+      <div class="eyebrow">SYS_LIVE · 80_NODES_ONLINE</div>
+      <h1>
+        TALK_TO_YOUR<br>
+        <span class="magenta">FAVORITE_</span><br>
+        <span class="cyan">CREATOR</span><br>
+        <span class="strike">// IN_DMs //</span><br>
+        <span class="yellow">FACE.TO.FACE</span>
+      </h1>
+      <p class="lede">&gt; pay_per_minute video calls w/ AI_clones of the people you follow.<br>&gt; trained_on_them. <strong>available_24/7.</strong> even_when_they're_asleep.</p>
+      <a href="#" class="cta">▶ start.exec</a>
+    </div>
+    <div class="card">
+      <div class="card-head">// node_001 · clone_signature</div>
+      <div class="card-name">MAEVE</div>
+      <div class="card-data">
+        <div><span class="label">handle:</span> @maeve.surf</div>
+        <div><span class="label">net_followers:</span> 1.2M</div>
+        <div><span class="label">rate.usd_per_min:</span> $2.00</div>
+        <div><span class="label">latency_ms:</span> 180</div>
+        <div><span class="label">status:</span> <span style="color:#3affff">[ ONLINE ]</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     6 · NEWSPAPER TABLOID
+     ============================================================ -->
+<section id="news" class="mock theme-news">
+  <span class="mock-tag">No. 06 · the post</span>
+  <div class="mock-grid" style="grid-template-columns: 1fr;">
+    <div class="masthead">
+      <div class="masthead-title">The Avatarz Post</div>
+      <div class="masthead-meta">Wednesday · May 7, 2026 · El Segundo Edition · One Dollar</div>
+    </div>
+  </div>
+  <div class="mock-grid">
+    <div>
+      <span class="stamp">EXCLUSIVE</span>
+      <h1>
+        Talk to Your <span class="ital">Favorite</span><br>
+        Creator. <span class="red">Face to Face.</span><br>
+        <span class="ital">Now Possible.</span>
+      </h1>
+      <p class="deck">Eighty creators have signed on to a pay-per-minute platform that puts their AI clones on call, twenty-four hours a day. The fans are already talking back.</p>
+      <div class="byline">By <strong>The Editorial Team</strong> · Reporting from El Segundo</div>
+      <p class="lede">A new platform launched out of El Segundo lets fans book pay-per-minute video calls with the AI clones of creators they actually follow. The clones are trained on the creator, voiced like them, and available even when the creator is asleep. Industry insiders call it the most direct fan-creator economic model since the streamer tip.</p>
+      <a href="#" class="cta">Read the full story →</a>
+    </div>
+    <div class="card">
+      <div class="card-photo"></div>
+      <div class="card-body">
+        <div class="card-source">Featured · Surf</div>
+        <div class="card-headline">Maeve, the gold-coast surfer who'll roast your stance.</div>
+        <div class="card-meta">@maeve.surf · 1.2M followers · $2/min · ★ 4.92</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

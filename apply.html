@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>apply to become a creator · fanlynk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700;1,800;1,900&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="fanz-live.html"><span class="logo-mark" aria-hidden="true"></span>fanlynk</a>
+    <div class="nav-links">
+      <a href="how.html">how it works</a>
+      <a href="creators.html">creators</a>      <a href="apply.html" class="nav-cta">APPLY</a>
+    </div>
+  </div>
+</nav>
+
+<section class="apply-hero">
+  <a class="back-link" href="for-creators.html">← back to creator info</a>
+  <span class="section-eyebrow">/// CREATOR APPLICATION ///</span>
+  <h1 class="apply-title">
+    let's see if<br>
+    <span class="lime">YOU'RE A FIT</span>
+  </h1>
+  <p class="apply-lede">
+    We onboard about 20 creators a week. Most decisions happen inside 72 hours. <em>No fee to apply.</em> No pressure to launch on a timeline.
+  </p>
+</section>
+
+<section class="apply-section">
+  <form class="apply-form" id="applyForm" novalidate>
+
+    <div class="form-section">
+      <div class="form-section-head">
+        <span class="form-section-num">01</span>
+        <h2>You</h2>
+      </div>
+      <div class="form-row">
+        <label class="form-field">
+          <span class="form-label">Legal name <span class="req">*</span></span>
+          <input type="text" name="legalName" required autocomplete="name" />
+        </label>
+        <label class="form-field">
+          <span class="form-label">Stage / on-camera name <span class="req">*</span></span>
+          <input type="text" name="stageName" required />
+        </label>
+      </div>
+      <div class="form-row">
+        <label class="form-field">
+          <span class="form-label">Email <span class="req">*</span></span>
+          <input type="email" name="email" required autocomplete="email" />
+        </label>
+        <label class="form-field">
+          <span class="form-label">City, country <span class="req">*</span></span>
+          <input type="text" name="location" required placeholder="e.g. gold coast, AU" />
+        </label>
+      </div>
+      <label class="form-field">
+        <span class="form-label">Primary language(s) you'll talk in</span>
+        <input type="text" name="languages" placeholder="english, portuguese…" />
+      </label>
+    </div>
+
+    <div class="form-section">
+      <div class="form-section-head">
+        <span class="form-section-num">02</span>
+        <h2>Your audience</h2>
+      </div>
+      <div class="form-row">
+        <label class="form-field">
+          <span class="form-label">Primary platform <span class="req">*</span></span>
+          <select name="platform" required>
+            <option value="">— pick one —</option>
+            <option value="instagram">Instagram</option>
+            <option value="tiktok">TikTok</option>
+            <option value="youtube">YouTube</option>
+            <option value="twitch">Twitch</option>
+            <option value="x">X / Twitter</option>
+            <option value="other">Other</option>
+          </select>
+        </label>
+        <label class="form-field">
+          <span class="form-label">Handle <span class="req">*</span></span>
+          <input type="text" name="handle" required placeholder="@yourhandle" />
+        </label>
+      </div>
+      <div class="form-row">
+        <label class="form-field">
+          <span class="form-label">Approx. followers across platforms <span class="req">*</span></span>
+          <select name="followers" required>
+            <option value="">— pick one —</option>
+            <option value="<10k">under 10k</option>
+            <option value="10k-100k">10k – 100k</option>
+            <option value="100k-500k">100k – 500k</option>
+            <option value="500k-1m">500k – 1M</option>
+            <option value="1m+">1M+</option>
+          </select>
+        </label>
+        <label class="form-field">
+          <span class="form-label">Niche / category <span class="req">*</span></span>
+          <select name="category" required>
+            <option value="">— pick one —</option>
+            <option>surf</option>
+            <option>tech</option>
+            <option>music</option>
+            <option>fashion</option>
+            <option>gaming</option>
+            <option>fitness</option>
+            <option>food</option>
+            <option>comedy</option>
+            <option>art</option>
+            <option>skate</option>
+            <option>other</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="form-section-head">
+        <span class="form-section-num">03</span>
+        <h2>Your scope</h2>
+      </div>
+      <label class="form-field">
+        <span class="form-label">What will your clone gladly talk about? <span class="req">*</span></span>
+        <textarea name="topicsIn" rows="4" required placeholder="surfing, board shaping, gold coast scene, training, contest psychology…"></textarea>
+        <span class="form-hint">comma-separated. you can refine these in onboarding.</span>
+      </label>
+      <label class="form-field">
+        <span class="form-label">What's off-limits? <span class="req">*</span></span>
+        <textarea name="topicsOut" rows="3" required placeholder="politics, family, financial advice, other surfers' drama…"></textarea>
+        <span class="form-hint">we'll guard these. add anything you don't want the clone going near.</span>
+      </label>
+      <label class="form-field">
+        <span class="form-label">Per-minute rate you're considering</span>
+        <select name="rate">
+          <option value="">— not sure yet —</option>
+          <option>$1.50/min</option>
+          <option>$2/min</option>
+          <option>$2.50/min</option>
+          <option>$3/min</option>
+          <option>$4/min</option>
+          <option>$5+/min</option>
+        </select>
+        <span class="form-hint">we'll help you tune this — most creators land $2–$4.</span>
+      </label>
+    </div>
+
+    <div class="form-section">
+      <div class="form-section-head">
+        <span class="form-section-num">04</span>
+        <h2>Logistics</h2>
+      </div>
+      <fieldset class="form-radio-group">
+        <legend class="form-label">Are you represented by an agency or manager? <span class="req">*</span></legend>
+        <label class="radio">
+          <input type="radio" name="agency" value="no" required />
+          <span>no, just me</span>
+        </label>
+        <label class="radio">
+          <input type="radio" name="agency" value="yes" />
+          <span>yes — i'll loop them in</span>
+        </label>
+      </fieldset>
+      <label class="form-field">
+        <span class="form-label">How'd you hear about us?</span>
+        <input type="text" name="referral" placeholder="another creator, twitter, podcast, etc." />
+      </label>
+    </div>
+
+    <div class="form-section">
+      <div class="form-section-head">
+        <span class="form-section-num">05</span>
+        <h2>Agreement</h2>
+      </div>
+      <label class="checkbox">
+        <input type="checkbox" name="age" required />
+        <span>I'm 18 or older.</span>
+      </label>
+      <label class="checkbox">
+        <input type="checkbox" name="rights" required />
+        <span>I own the rights to my voice and likeness, or have permission from anyone who shares them.</span>
+      </label>
+      <label class="checkbox">
+        <input type="checkbox" name="terms" required />
+        <span>I've read the <a href="#" class="link">creator agreement</a> and the <a href="#" class="link">trust &amp; safety standards</a>.</span>
+      </label>
+    </div>
+
+    <div class="apply-submit-row">
+      <button type="submit" class="btn btn-primary apply-submit">SEND APPLICATION →</button>
+      <span class="apply-note mono">we review every application by hand. expect a reply within 72 hours.</span>
+    </div>
+
+    <div class="apply-error" id="applyError" hidden>fill in the highlighted fields and try again.</div>
+  </form>
+
+  <div class="apply-success" id="applySuccess" hidden>
+    <div class="apply-success-num">✓</div>
+    <h2 class="apply-success-title">
+      got it. <span class="serif">we'll be in touch</span>
+    </h2>
+    <p>Check the inbox you used to apply. Most creators hear back within 72 hours, faster if your handle and niche are easy to verify. Reply to that email with anything else you want us to see.</p>
+    <a href="fanz-live.html" class="btn btn-ghost">back to fanlynk</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><span class="logo-mark" aria-hidden="true"></span>fanlynk</div>
+        <p>The pay-per-minute creator-fan platform. A subsidiary of DigitalU LLC. El Segundo, California.</p>
+      </div>
+      <div class="footer-col">
+        <h5>FANS</h5>
+        <a href="creators.html">browse creators</a>
+        <a href="how.html">how it works</a>
+        <a href="creators.html">free trial</a>
+        <a href="help.html">help</a>
+      </div>
+      <div class="footer-col">
+        <h5>CREATORS</h5>
+        <a href="apply.html">apply</a>
+        <a href="for-creators.html#calc">earnings calc</a>
+        <a href="for-agencies.html">for agencies</a>
+        <a href="login.html">login</a>
+      </div>
+      <div class="footer-col">
+        <h5>COMPANY</h5>
+        <a href="about.html">about</a>
+        <a href="press.html">press</a>
+        <a href="trust-safety.html">trust &amp; safety</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 DigitalU LLC. All rights reserved.</span>
+      <span>made with ♡ in El Segundo + the gold coast</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const form = document.getElementById('applyForm');
+  const success = document.getElementById('applySuccess');
+  const errorBox = document.getElementById('applyError');
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    errorBox.hidden = true;
+    form.querySelectorAll('.form-field, .checkbox, .form-radio-group').forEach(el => el.classList.remove('error'));
+
+    if (!form.checkValidity()) {
+      Array.from(form.elements).forEach(el => {
+        if (!el.checkValidity || el.checkValidity()) return;
+        const wrap = el.closest('.form-field, .checkbox, .form-radio-group');
+        if (wrap) wrap.classList.add('error');
+      });
+      errorBox.hidden = false;
+      errorBox.scrollIntoView({behavior:'smooth', block:'center'});
+      return;
+    }
+
+    form.hidden = true;
+    success.hidden = false;
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  });
+})();
+</script>
+
+</body>
+</html>

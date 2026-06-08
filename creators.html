@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>browse creators · fanlynk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700;1,800;1,900&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="fanz-live.html"><span class="logo-mark" aria-hidden="true"></span>fanlynk</a>
+    <div class="nav-links">
+      <a href="how.html">how it works</a>
+      <a href="creators.html" class="current">creators</a>      <a href="login.html">log in</a>
+    </div>
+  </div>
+</nav>
+
+<section class="browse-hero">
+  <h1 class="browse-title">
+    pick your<br>
+    <span class="lime">PERSON</span>
+  </h1>
+  <p class="browse-lede">
+    Real creators. Real AI clones. All trained, all talking, all paying out.
+  </p>
+
+  <div class="search-bar">
+    <span class="search-icon">⌕</span>
+    <input id="creatorSearch" type="text" placeholder="search by name, handle, or vibe…" autocomplete="off" />
+    <span class="search-count mono"><span id="visibleCount">16</span>/16</span>
+  </div>
+
+  <div class="filter-chips" id="filterChips">
+    <button class="filter-chip active" data-filter="all">ALL</button>
+    <button class="filter-chip" data-filter="live">● LIVE NOW</button>
+    <button class="filter-chip" data-filter="surf">surf</button>
+    <button class="filter-chip" data-filter="tech">tech</button>
+    <button class="filter-chip" data-filter="music">music</button>
+    <button class="filter-chip" data-filter="fashion">fashion</button>
+    <button class="filter-chip" data-filter="gaming">gaming</button>
+    <button class="filter-chip" data-filter="fitness">fitness</button>
+    <button class="filter-chip" data-filter="food">food</button>
+    <button class="filter-chip" data-filter="art">art</button>
+  </div>
+</section>
+
+<section class="browse-grid-section">
+  <div class="browse-grid" id="browseGrid">
+    <a class="tile" href="creator.html" data-name="MAEVE" data-handle="maeve.surf" data-cat="surf" data-live="1">
+      <div class="tile-live">● LIVE</div>
+      <div class="tile-overlay">
+        <div class="tile-name">MAEVE</div>
+        <div class="tile-handle">@maeve.surf · 1.2M</div>
+        <div class="tile-price">$2/min</div>
+      </div>
+    </a>
+    <a class="tile" href="#" data-name="DANI" data-handle="dani.codes" data-cat="tech" data-live="1">
+      <div class="tile-live">● LIVE</div>
+      <div class="tile-overlay">
+        <div class="tile-name">DANI</div>
+        <div class="tile-handle">@dani.codes · 480k</div>
+        <div class="tile-price">$3/min</div>
+      </div>
+    </a>
+    <a class="tile" href="#" data-name="KAI" data-handle="kai_____" data-cat="music" data-live="0">
+      <div class="tile-overlay">
+        <div class="tile-name">KAI</div>
+        <div class="tile-handle">@kai_____ · 2.4M</div>
+        <div class="tile-price">$4/min</div>
+      </div>
+    </a>
+    <a class="tile" href="#" data-name="ROMY" data-handle="romyrose" data-cat="fashion" data-live="1">
+      <div class="tile-live">● LIVE</div>
+      <div class="tile-overlay">
+        <div class="tile-name">ROMY</div>
+        <div class="tile-handle">@romyrose · 890k</div>
+        <div class="tile-price">$2.50/min</div>
+      </div>
+    </a>
+    <a class="tile" href="#" data-name="JONAS" data-handle="jonas.surf" data-cat="surf" data-live="0">
+      <div class="tile-overlay">
+        <div class="tile-name">JONAS</div>
+        <div class="tile-handle">@jonas.surf · 720k</div>
+        <div class="tile-price">$2/min</div>
+      </div>
+    </a>
+    <a class="tile" href="#" data-name="MILO" data-handle="milo.builds" data-cat="tech" data-live="1">
+      <div class="tile-live">● LIVE</div>
+      <div class="tile-overlay">
+        <div class="tile-name">MILO</div>
+        <div class="tile-handle">@milo.builds · 320k</div>
+        <div class="tile-price">$2.50/min</div>
+      </div>
+    </a>
+    <a class="tile" href="#" data-name="NOVA" data-handle="nova.beats" data-cat="music" data-live="0">
+      <div class="tile-overlay">
+        <div class="tile-name">NOVA</div>
+        <div class="tile-handle">@nova.beats · 1.8M</div>
+        <div class="tile-price">$3.50/min</div>
+      </div>
+    </a>
+    <a class="tile" href="#" data-name="THEO" data-handle="theo.runs" data-cat="fitness" data-live="1">
+      <div class="tile-live">● LIVE</div>
+      <div class="tile-overlay">
+        <div class="tile-name">THEO</div>
+        <div class="tile-handle">@theo.runs · 600k</div>
+        <div class="tile-price">$2/min</div>
+      </div>
+    </a>
+    <a class="tile" href="#" data-name="AYA" data-handle="ayalovesfood" data-cat="food" data-live="0">
+      <div class="tile-overlay">
+        <div class="tile-name">AYA</div>
+        <div class="tile-handle">@ayalovesfood · 950k</div>
+        <div class="tile-price">$2/min</div>
+      </div>
+    </a>
+    <a class="tile" href="#" data-name="JAX" data-handle="jaxgaming" data-cat="gaming" data-live="1">
+      <div class="tile-live">● LIVE</div>
+      <div class="tile-overlay">
+        <div class="tile-name">JAX</div>
+        <div class="tile-handle">@jaxgaming · 3.1M</div>
+        <div class="tile-price">$5/min</div>
+      </div>
+    </a>
+    <a class="tile" href="#" data-name="ZARA" data-handle="zarafit" data-cat="fitness" data-live="1">
+      <div class="tile-live">● LIVE</div>
+      <div class="tile-overlay">
+        <div class="tile-name">ZARA</div>
+        <div class="tile-handle">@zarafit · 1.4M</div>
+        <div class="tile-price">$3/min</div>
+      </div>
+    </a>
+    <a class="tile" href="#" data-name="INDIE" data-handle="indieafterdark" data-cat="comedy" data-live="0">
+      <div class="tile-overlay">
+        <div class="tile-name">INDIE</div>
+        <div class="tile-handle">@indieafterdark · 540k</div>
+        <div class="tile-price">$2/min</div>
+      </div>
+    </a>
+    <a class="tile" href="#" data-name="RAVI" data-handle="ravicooks" data-cat="food" data-live="1">
+      <div class="tile-live">● LIVE</div>
+      <div class="tile-overlay">
+        <div class="tile-name">RAVI</div>
+        <div class="tile-handle">@ravicooks · 700k</div>
+        <div class="tile-price">$2/min</div>
+      </div>
+    </a>
+    <a class="tile" href="#" data-name="SAGE" data-handle="sage.skates" data-cat="skate" data-live="0">
+      <div class="tile-overlay">
+        <div class="tile-name">SAGE</div>
+        <div class="tile-handle">@sage.skates · 410k</div>
+        <div class="tile-price">$2/min</div>
+      </div>
+    </a>
+    <a class="tile" href="#" data-name="BLAIR" data-handle="blair.draws" data-cat="art" data-live="1">
+      <div class="tile-live">● LIVE</div>
+      <div class="tile-overlay">
+        <div class="tile-name">BLAIR</div>
+        <div class="tile-handle">@blair.draws · 280k</div>
+        <div class="tile-price">$2.50/min</div>
+      </div>
+    </a>
+    <a class="tile" href="#" data-name="OMAR" data-handle="omar.ai" data-cat="tech" data-live="0">
+      <div class="tile-overlay">
+        <div class="tile-name">OMAR</div>
+        <div class="tile-handle">@omar.ai · 1.6M</div>
+        <div class="tile-price">$4/min</div>
+      </div>
+    </a>
+  </div>
+
+  <div class="browse-empty" id="browseEmpty" hidden>
+    <div class="browse-empty-num">0</div>
+    <p>nothing matches that. try a different search or category.</p>
+  </div>
+</section>
+
+<section class="final-cta">
+  <div class="final-cta-inner">
+    <h2>
+      don't see your<br>
+      <span class="serif">favorite?</span>
+    </h2>
+    <p>Tell us who you want to talk to. We'll go get them.</p>
+    <a href="#" class="btn btn-primary">REQUEST A CREATOR →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><span class="logo-mark" aria-hidden="true"></span>fanlynk</div>
+        <p>The pay-per-minute creator-fan platform. A subsidiary of DigitalU LLC. El Segundo, California.</p>
+      </div>
+      <div class="footer-col">
+        <h5>FANS</h5>
+        <a href="creators.html">browse creators</a>
+        <a href="how.html">how it works</a>
+        <a href="creators.html">free trial</a>
+        <a href="help.html">help</a>
+      </div>
+      <div class="footer-col">
+        <h5>CREATORS</h5>
+        <a href="apply.html">apply</a>
+        <a href="for-creators.html#calc">earnings calc</a>
+        <a href="for-agencies.html">for agencies</a>
+        <a href="login.html">login</a>
+      </div>
+      <div class="footer-col">
+        <h5>COMPANY</h5>
+        <a href="about.html">about</a>
+        <a href="press.html">press</a>
+        <a href="trust-safety.html">trust &amp; safety</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 DigitalU LLC. All rights reserved.</span>
+      <span>made with ♡ in El Segundo + the gold coast</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const grid = document.getElementById('browseGrid');
+  const tiles = Array.from(grid.querySelectorAll('.tile'));
+  const search = document.getElementById('creatorSearch');
+  const chips = Array.from(document.querySelectorAll('#filterChips .filter-chip'));
+  const empty = document.getElementById('browseEmpty');
+  const counter = document.getElementById('visibleCount');
+  let activeFilter = 'all';
+
+  function applyFilters() {
+    const q = search.value.trim().toLowerCase();
+    let visible = 0;
+    tiles.forEach(t => {
+      const name = t.dataset.name.toLowerCase();
+      const handle = t.dataset.handle.toLowerCase();
+      const cat = t.dataset.cat;
+      const live = t.dataset.live === '1';
+      const matchesText = !q || name.includes(q) || handle.includes(q) || cat.includes(q);
+      const matchesFilter = activeFilter === 'all' || (activeFilter === 'live' ? live : cat === activeFilter);
+      const show = matchesText && matchesFilter;
+      t.hidden = !show;
+      if (show) visible++;
+    });
+    counter.textContent = visible;
+    empty.hidden = visible !== 0;
+  }
+
+  search.addEventListener('input', applyFilters);
+  chips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      chips.forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      activeFilter = chip.dataset.filter;
+      applyFilters();
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
